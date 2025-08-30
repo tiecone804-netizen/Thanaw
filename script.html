@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thanawat</title>
+<style>
+  body { font-family: sans-serif; margin: 0; background: #111; color: #fff; }
+  header { background: #222; padding: 1em; text-align: center; font-size: 1.5em; }
+  #editBtn { position: fixed; top: 10px; right: 10px; background: #444; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+  #editForm { display: none; position: fixed; top: 50px; right: 10px; background: #333; padding: 10px; border-radius: 10px; }
+  #editForm input, #editForm textarea { width: 100%; margin: 5px 0; padding: 5px; border-radius: 5px; border: none; }
+  #saveBtn { background: green; color: white; padding: 5px 10px; border: none; border-radius: 5px; cursor: pointer; }
+  .video-block { margin: 15px; padding: 10px; background: #222; border-radius: 15px; }
+  iframe { width: 100%; height: 200px; border-radius: 10px; }
+  .deleteBtn { background: red; border: none; color: white; padding: 3px 6px; border-radius: 5px; cursor: pointer; margin-top: 5px; }
+</style>
+</head>
+<body>
+
+<header>Thanawat</header>
+<button id="editBtn">✏️</button>
+
+<div id="editForm">
+  <input type="text" id="videoLink" placeholder="ใส่ลิงก์ยูทูป">
+  <textarea id="videoText" placeholder="เขียนข้อความ"></textarea>
+  <button id="saveBtn">บันทึก</button>
+</div>
+
+<div id="contentArea"></div>
+
+<script>
+  const ADMIN_PASSWORD = "23032551"; // 🔑 ตั้งรหัสที่นี่
+  const editBtn = document.getElementById("editBtn");
+  const editForm = document.getElementById("editForm");
+  const contentArea = document.getElementById("contentArea");
+
+  // โหลดข้อมูลที่เคยบันทึกไว้
+  window.onload = () => {
+    let saved = localStorage.getItem("videoBlocks");
+    if (saved) contentArea.innerHTML = saved;
+    addDeleteEvents();
+  };
+
+  // กดปุ่มแก้ไข
+  editBtn.addEventListener("click", () => {
+    let pass = prompt("กรอกรหัสเพื่อแก้ไข:");
+    if (pass === ADMIN_PASSWORD) {
+      editForm.style.display = (editForm.style.display === "block") ? "none" : "block";
+    } else {
+      alert("❌ รหัสไม่ถูกต้อง");
+    }
+  });
+
+  // บันทึกข้อมูลใหม่
+  document.getElementById("saveBtn").addEventListener("click", () => {
+    let link = document.getElementById("videoLink").value.trim();
+    let text = document.getElementById("videoText").value.trim();
+    if (link) {
+      let videoId = link.split("v=")[1] || link.split("/").pop();
+      let embedUrl = "https://www.youtube.com/embed/" + videoId;
+      let block = document.createElement("div");
+      block.className = "video-block";
+      block.innerHTML = `
+        <iframe src="${embedUrl}" allowfullscreen></iframe>
+        <p>${text}</p>
+        <button class="deleteBtn">ลบ</button>
+      `;
+      contentArea.appendChild(block);
+      localStorage.setItem("videoBlocks", contentArea.innerHTML);
+      document.getElementById("videoLink").value = "";
+      document.getElementById("videoText").value = "";
+      addDeleteEvents();
+    }
+  });
+
+  // ฟังก์ชันลบ
+  function addDeleteEvents() {
+    document.querySelectorAll(".deleteBtn").forEach(btn => {
+      btn.onclick = function() {
+        this.parentElement.remove();
+        localStorage.setItem("videoBlocks", contentArea.innerHTML);
+      };
+    });
+  }
+</script>
+
+</body>
+</html>

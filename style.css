@@ -1,0 +1,125 @@
+/* สไตล์ปุ่ม ☰ */
+.menu-toggle {
+  display: none; /* ซ่อนใน Desktop */
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  background: #292A37;
+  color: white;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 5px;
+  z-index: 1000;
+}
+
+/* สไตล์เมนูด้านข้าง */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -220px; /* ซ่อนไว้ก่อน */
+  width: 200px;
+  height: 100vh;
+  background: #292A37;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  transition: left 0.3s ease;
+}
+
+.sidebar li {
+  padding: 1em;
+  color: white;
+  cursor: pointer;
+}
+
+.sidebar li:hover {
+  background: #44475a;
+}
+
+/* --- Responsive: มือถือ --- */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block; /* โชว์ปุ่ม ☰ */
+  }
+}
+li{
+  border: 2px solid #0015FF;
+  border-radius: 15px;
+  font-size:1.5em;
+  margin: 0.8em;
+  padding :0.5em 1.5em;
+}
+ul li:first-child {
+  margin-top: 60px;
+}
+.sidebar li {
+  display: flex;
+  justify-content: center; /* จัดกึ่งกลางแนวนอน */
+}
+  h1 {
+  display: flex;
+  justify-content: center ; /* ดันลูกไปขวาสุด */
+}
+div { 
+  display: flex ;
+  justify-content : center ;
+}
+p{
+  margin-bottom: 1em; /* เว้นด้านล่างของ p */
+}
+
+iframe {
+  display: block;   /* ให้ iframe เป็นบล็อก */
+  margin-top: 1em;  /* เว้นด้านบน */
+  border-radius: 15px;
+}
+ .p1 {
+   justify-content :center ;
+   
+ }
+.text-box {
+  padding: 0.5em 0.5em;
+  border-radius: 12px;
+
+  background: linear-gradient(-45deg,#FFFFFF , #0015FF);
+  background-size: 400% 400%;
+  animation: gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+ 
+}
+h1 {
+  background: linear-gradient(-45deg, #0015FF, #FFFFFF);
+  background-size: 400% 400%;
+  animation: gradientMove 10s ease infinite;
+
+  color: white;        /* สีตัวอักษร */
+  padding: 0.5em 1em;  /* เพิ่มระยะรอบๆ ตัวหนังสือ */
+  border-radius: 12px; /* ขอบโค้งมน */
+  display: inline-block; /* ให้พื้นหลังหุ้มแค่ขนาดข้อความ */
+  display: flex;
+  justify-content: center ;
+}
+
+@keyframes gradientMove {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+p {
+  margin-bottom: 20px; /* เว้นระยะด้านล่างของ p */
+}
+
+iframe {
+  margin-top: 20px;    /* เว้นระยะด้านบนของคลิป */
+}
